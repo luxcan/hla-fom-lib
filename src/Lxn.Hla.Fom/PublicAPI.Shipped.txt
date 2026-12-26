@@ -1,0 +1,464 @@
+#nullable enable
+abstract Lxn.Hla.Fom.Model.FomDataType.Kind.get -> Lxn.Hla.Fom.Model.FomDataTypeKind
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.ClassCycle = "FOM7002" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.ClassListedTwice = "FOM7001" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.DataTypeNotDefined = "FOM8001" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.EncodingDeclarationIgnored = "FOM1011" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.EncodingFallback = "FOM1010" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.EncodingNotSupported = "FOM1012" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.FedBlockMissing = "FOM3003" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.FedElementMissing = "FOM3002" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.FileAccessDenied = "FOM1002" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.FileInUse = "FOM1003" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.FileNotFound = "FOM1001" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.FileTooLarge = "FOM1004" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.FileUnreadable = "FOM1006" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.Hla13ElementUnnamed = "FOM3005" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.Hla13ElementUnrecognised = "FOM3008" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.Hla13FileMix = "FOM6002" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.Hla13NestingTooDeep = "FOM3007" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.Hla13TokenCount = "FOM3006" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.Hla13ValueMissing = "FOM3004" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.MalformedSExpression = "FOM3001" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.MalformedXml = "FOM1013" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.MixedRevisions = "FOM5002" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.ModuleMergeConflict = "FOM5001" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.NamespaceNotRecognised = "FOM1009" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.NoFilePath = "FOM1005" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.OmtBlocksRecovered = "FOM3012" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.OmtDuplicateId = "FOM3013" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.OmtFedNameNoted = "FOM3019" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.OmtHeaderMissing = "FOM1016" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.OmtHeaderRecognised = "FOM1015" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.OmtIdMissing = "FOM3016" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.OmtNothingRecovered = "FOM3011" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.OmtParentByName = "FOM3018" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.OmtParentCycle = "FOM3017" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.OmtParentIsSelf = "FOM3014" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.OmtParentNotFound = "FOM3015" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.OmtRecoveryUsed = "FOM3009" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.OmtUnterminatedString = "FOM3010" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.PairMatchedByName = "FOM4003" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.PairMerged = "FOM4002" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.PairMismatch = "FOM4001" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.ParserFailed = "FOM1017" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.StandardAssumed = "FOM1008" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.StandardNotDetected = "FOM1007" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.StandardsMixed = "FOM6001" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.StrictMergeViolation = "FOM5003" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.XmlDataTypeRepeated = "FOM2004" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.XmlElementEmpty = "FOM2002" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.XmlElementUnnamed = "FOM2003" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.XmlNestingTooDeep = "FOM2005" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.XmlRootMissing = "FOM1014" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.XmlRootUnexpected = "FOM2001" -> string!
+const Lxn.Hla.Fom.Model.FomDiagnosticCodes.XmlTableSkipped = "FOM2006" -> string!
+const Lxn.Hla.Fom.Model.HlaWellKnownNames.Hla13InteractionRoot = "InteractionRoot" -> string!
+const Lxn.Hla.Fom.Model.HlaWellKnownNames.Hla13Manager = "Manager" -> string!
+const Lxn.Hla.Fom.Model.HlaWellKnownNames.Hla13ObjectRoot = "ObjectRoot" -> string!
+const Lxn.Hla.Fom.Model.HlaWellKnownNames.Hla13PrivilegeToDelete = "privilegeToDelete" -> string!
+const Lxn.Hla.Fom.Model.HlaWellKnownNames.InteractionRoot = "HLAinteractionRoot" -> string!
+const Lxn.Hla.Fom.Model.HlaWellKnownNames.Manager = "HLAmanager" -> string!
+const Lxn.Hla.Fom.Model.HlaWellKnownNames.ObjectRoot = "HLAobjectRoot" -> string!
+const Lxn.Hla.Fom.Model.HlaWellKnownNames.PrivilegeToDelete = "HLAprivilegeToDeleteObject" -> string!
+Lxn.Hla.Fom.FomFileFormat
+Lxn.Hla.Fom.FomFileFormat.Extensions.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Lxn.Hla.Fom.FomFileFormat.HasExtension(string? extension) -> bool
+Lxn.Hla.Fom.FomFileFormat.Standard.get -> Lxn.Hla.Fom.Model.FomStandard
+Lxn.Hla.Fom.FomLoader
+Lxn.Hla.Fom.FomLoadResult
+Lxn.Hla.Fom.FomLoadResult.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<Lxn.Hla.Fom.Model.FomDiagnostic!>!
+Lxn.Hla.Fom.FomLoadResult.Document.get -> Lxn.Hla.Fom.Model.FomDocument!
+Lxn.Hla.Fom.FomLoadResult.HasErrors.get -> bool
+Lxn.Hla.Fom.FomLoadResult.IsEmpty.get -> bool
+Lxn.Hla.Fom.Model.ArrayDataType
+Lxn.Hla.Fom.Model.ArrayDataType.ArrayDataType(string! name, string? dataType, string? cardinality, string? encoding, string? semantics = null, string? notes = null) -> void
+Lxn.Hla.Fom.Model.ArrayDataType.Cardinality.get -> Lxn.Hla.Fom.Model.FomCardinality
+Lxn.Hla.Fom.Model.ArrayDataType.DataType.get -> string?
+Lxn.Hla.Fom.Model.ArrayDataType.Encoding.get -> string?
+Lxn.Hla.Fom.Model.ArrayDataType.EncodingKind.get -> Lxn.Hla.Fom.Model.FomEncodingKind
+Lxn.Hla.Fom.Model.BasicDataType
+Lxn.Hla.Fom.Model.BasicDataType.BasicDataType(string! name, string? size, string? interpretation, string? endian, string? encoding, string? semantics = null, string? notes = null) -> void
+Lxn.Hla.Fom.Model.BasicDataType.Encoding.get -> string?
+Lxn.Hla.Fom.Model.BasicDataType.Endian.get -> string?
+Lxn.Hla.Fom.Model.BasicDataType.Endianness.get -> Lxn.Hla.Fom.Model.Endianness
+Lxn.Hla.Fom.Model.BasicDataType.Interpretation.get -> string?
+Lxn.Hla.Fom.Model.BasicDataType.PrimitiveKind.get -> Lxn.Hla.Fom.Model.PrimitiveKind?
+Lxn.Hla.Fom.Model.BasicDataType.Size.get -> string?
+Lxn.Hla.Fom.Model.BasicDataType.SizeInBits.get -> int?
+Lxn.Hla.Fom.Model.DiagnosticSeverity
+Lxn.Hla.Fom.Model.DiagnosticSeverity.Error = 2 -> Lxn.Hla.Fom.Model.DiagnosticSeverity
+Lxn.Hla.Fom.Model.DiagnosticSeverity.Info = 0 -> Lxn.Hla.Fom.Model.DiagnosticSeverity
+Lxn.Hla.Fom.Model.DiagnosticSeverity.Warning = 1 -> Lxn.Hla.Fom.Model.DiagnosticSeverity
+Lxn.Hla.Fom.Model.DiagnosticSnippet
+Lxn.Hla.Fom.Model.DiagnosticSnippet.DiagnosticSnippet(int firstLineNumber, System.Collections.Generic.IReadOnlyList<string!>! lines, int markLine, int markColumn, int markLength) -> void
+Lxn.Hla.Fom.Model.DiagnosticSnippet.FirstLineNumber.get -> int
+Lxn.Hla.Fom.Model.DiagnosticSnippet.Lines.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Lxn.Hla.Fom.Model.DiagnosticSnippet.MarkColumn.get -> int
+Lxn.Hla.Fom.Model.DiagnosticSnippet.MarkLength.get -> int
+Lxn.Hla.Fom.Model.DiagnosticSnippet.MarkLine.get -> int
+Lxn.Hla.Fom.Model.EffectiveAttribute
+Lxn.Hla.Fom.Model.EffectiveAttribute.Attribute.get -> Lxn.Hla.Fom.Model.FomAttribute!
+Lxn.Hla.Fom.Model.EffectiveAttribute.DeclaredBy.get -> Lxn.Hla.Fom.Model.FomObjectClass!
+Lxn.Hla.Fom.Model.EffectiveParameter
+Lxn.Hla.Fom.Model.EffectiveParameter.DeclaredBy.get -> Lxn.Hla.Fom.Model.FomInteractionClass!
+Lxn.Hla.Fom.Model.EffectiveParameter.Parameter.get -> Lxn.Hla.Fom.Model.FomParameter!
+Lxn.Hla.Fom.Model.Endianness
+Lxn.Hla.Fom.Model.Endianness.Big = 1 -> Lxn.Hla.Fom.Model.Endianness
+Lxn.Hla.Fom.Model.Endianness.Little = 2 -> Lxn.Hla.Fom.Model.Endianness
+Lxn.Hla.Fom.Model.Endianness.Unspecified = 0 -> Lxn.Hla.Fom.Model.Endianness
+Lxn.Hla.Fom.Model.EnumeratedDataType
+Lxn.Hla.Fom.Model.EnumeratedDataType.EnumeratedDataType(string! name, string? representation, string? semantics = null, string? notes = null, System.Collections.Generic.IEnumerable<Lxn.Hla.Fom.Model.EnumeratorValue!>? enumerators = null) -> void
+Lxn.Hla.Fom.Model.EnumeratedDataType.Enumerators.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.EnumeratorValue!>!
+Lxn.Hla.Fom.Model.EnumeratedDataType.Representation.get -> string?
+Lxn.Hla.Fom.Model.EnumeratorValue
+Lxn.Hla.Fom.Model.EnumeratorValue.EnumeratorValue(string! name, string? values, string? semantics = null, string? notes = null, bool hasComputedValues = false) -> void
+Lxn.Hla.Fom.Model.EnumeratorValue.HasComputedValues.get -> bool
+Lxn.Hla.Fom.Model.EnumeratorValue.NumericValues.get -> System.Collections.Generic.IReadOnlyList<long>!
+Lxn.Hla.Fom.Model.EnumeratorValue.Values.get -> string?
+Lxn.Hla.Fom.Model.FixedRecordDataType
+Lxn.Hla.Fom.Model.FixedRecordDataType.Encoding.get -> string?
+Lxn.Hla.Fom.Model.FixedRecordDataType.Fields.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.RecordField!>!
+Lxn.Hla.Fom.Model.FixedRecordDataType.FixedRecordDataType(string! name, string? encoding, string? include, string? semantics = null, string? notes = null, System.Collections.Generic.IEnumerable<Lxn.Hla.Fom.Model.RecordField!>? fields = null) -> void
+Lxn.Hla.Fom.Model.FixedRecordDataType.Include.get -> string?
+Lxn.Hla.Fom.Model.FomAttribute
+Lxn.Hla.Fom.Model.FomAttribute.Accuracy.get -> string?
+Lxn.Hla.Fom.Model.FomAttribute.AccuracyCondition.get -> string?
+Lxn.Hla.Fom.Model.FomAttribute.Cardinality.get -> Lxn.Hla.Fom.Model.FomCardinality
+Lxn.Hla.Fom.Model.FomAttribute.DataType.get -> string?
+Lxn.Hla.Fom.Model.FomAttribute.Dimensions.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<string!>!
+Lxn.Hla.Fom.Model.FomAttribute.FomAttribute(string! name, string? dataType = null, string? updateType = null, string? updateCondition = null, string? ownership = null, string? sharing = null, string? transportation = null, string? order = null, string? routingSpace = null, string? cardinality = null, string? units = null, string? resolution = null, string? accuracy = null, string? accuracyCondition = null, string? semantics = null, string? notes = null, System.Collections.Generic.IEnumerable<string!>? dimensions = null) -> void
+Lxn.Hla.Fom.Model.FomAttribute.Order.get -> string?
+Lxn.Hla.Fom.Model.FomAttribute.OrderKind.get -> Lxn.Hla.Fom.Model.FomOrderKind
+Lxn.Hla.Fom.Model.FomAttribute.Ownership.get -> string?
+Lxn.Hla.Fom.Model.FomAttribute.Resolution.get -> string?
+Lxn.Hla.Fom.Model.FomAttribute.RoutingSpace.get -> string?
+Lxn.Hla.Fom.Model.FomAttribute.Sharing.get -> string?
+Lxn.Hla.Fom.Model.FomAttribute.Transportation.get -> string?
+Lxn.Hla.Fom.Model.FomAttribute.TransportationKind.get -> Lxn.Hla.Fom.Model.FomTransportationKind
+Lxn.Hla.Fom.Model.FomAttribute.Units.get -> string?
+Lxn.Hla.Fom.Model.FomAttribute.UpdateCondition.get -> string?
+Lxn.Hla.Fom.Model.FomAttribute.UpdateType.get -> string?
+Lxn.Hla.Fom.Model.FomCardinality
+Lxn.Hla.Fom.Model.FomCardinality.Equals(Lxn.Hla.Fom.Model.FomCardinality other) -> bool
+Lxn.Hla.Fom.Model.FomCardinality.FomCardinality() -> void
+Lxn.Hla.Fom.Model.FomCardinality.Kind.get -> Lxn.Hla.Fom.Model.FomCardinalityKind
+Lxn.Hla.Fom.Model.FomCardinality.Maximum.get -> int?
+Lxn.Hla.Fom.Model.FomCardinality.Minimum.get -> int?
+Lxn.Hla.Fom.Model.FomCardinality.Text.get -> string?
+Lxn.Hla.Fom.Model.FomCardinalityKind
+Lxn.Hla.Fom.Model.FomCardinalityKind.Dynamic = 2 -> Lxn.Hla.Fom.Model.FomCardinalityKind
+Lxn.Hla.Fom.Model.FomCardinalityKind.Fixed = 1 -> Lxn.Hla.Fom.Model.FomCardinalityKind
+Lxn.Hla.Fom.Model.FomCardinalityKind.Range = 3 -> Lxn.Hla.Fom.Model.FomCardinalityKind
+Lxn.Hla.Fom.Model.FomCardinalityKind.Unrecognized = 4 -> Lxn.Hla.Fom.Model.FomCardinalityKind
+Lxn.Hla.Fom.Model.FomCardinalityKind.Unspecified = 0 -> Lxn.Hla.Fom.Model.FomCardinalityKind
+Lxn.Hla.Fom.Model.FomDataType
+Lxn.Hla.Fom.Model.FomDataType.Origin.get -> Lxn.Hla.Fom.Model.FomDataTypeOrigin
+Lxn.Hla.Fom.Model.FomDataTypeKind
+Lxn.Hla.Fom.Model.FomDataTypeKind.Array = 3 -> Lxn.Hla.Fom.Model.FomDataTypeKind
+Lxn.Hla.Fom.Model.FomDataTypeKind.Basic = 0 -> Lxn.Hla.Fom.Model.FomDataTypeKind
+Lxn.Hla.Fom.Model.FomDataTypeKind.Enumerated = 2 -> Lxn.Hla.Fom.Model.FomDataTypeKind
+Lxn.Hla.Fom.Model.FomDataTypeKind.FixedRecord = 4 -> Lxn.Hla.Fom.Model.FomDataTypeKind
+Lxn.Hla.Fom.Model.FomDataTypeKind.Simple = 1 -> Lxn.Hla.Fom.Model.FomDataTypeKind
+Lxn.Hla.Fom.Model.FomDataTypeKind.VariantRecord = 5 -> Lxn.Hla.Fom.Model.FomDataTypeKind
+Lxn.Hla.Fom.Model.FomDataTypeOrigin
+Lxn.Hla.Fom.Model.FomDataTypeOrigin.Document = 0 -> Lxn.Hla.Fom.Model.FomDataTypeOrigin
+Lxn.Hla.Fom.Model.FomDataTypeOrigin.Hla13Primitive = 2 -> Lxn.Hla.Fom.Model.FomDataTypeOrigin
+Lxn.Hla.Fom.Model.FomDataTypeOrigin.StandardMim = 1 -> Lxn.Hla.Fom.Model.FomDataTypeOrigin
+Lxn.Hla.Fom.Model.FomDataTypeTables
+Lxn.Hla.Fom.Model.FomDataTypeTables.AllDataTypes() -> System.Collections.Generic.IReadOnlyList<Lxn.Hla.Fom.Model.FomDataType!>!
+Lxn.Hla.Fom.Model.FomDataTypeTables.ArrayDataTypes.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.ArrayDataType!>!
+Lxn.Hla.Fom.Model.FomDataTypeTables.BasicDataRepresentations.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.BasicDataType!>!
+Lxn.Hla.Fom.Model.FomDataTypeTables.EnumeratedDataTypes.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.EnumeratedDataType!>!
+Lxn.Hla.Fom.Model.FomDataTypeTables.FixedRecordDataTypes.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.FixedRecordDataType!>!
+Lxn.Hla.Fom.Model.FomDataTypeTables.IsEmpty.get -> bool
+Lxn.Hla.Fom.Model.FomDataTypeTables.SimpleDataTypes.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.SimpleDataType!>!
+Lxn.Hla.Fom.Model.FomDataTypeTables.TryGetDataType(string! name, out Lxn.Hla.Fom.Model.FomDataType? dataType) -> bool
+Lxn.Hla.Fom.Model.FomDataTypeTables.VariantRecordDataTypes.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.VariantRecordDataType!>!
+Lxn.Hla.Fom.Model.FomDiagnostic
+Lxn.Hla.Fom.Model.FomDiagnostic.Category.get -> Lxn.Hla.Fom.Model.FomDiagnosticCategory
+Lxn.Hla.Fom.Model.FomDiagnostic.Code.get -> string?
+Lxn.Hla.Fom.Model.FomDiagnostic.Column.get -> int?
+Lxn.Hla.Fom.Model.FomDiagnostic.FomDiagnostic(Lxn.Hla.Fom.Model.DiagnosticSeverity severity, Lxn.Hla.Fom.Model.FomDiagnosticCategory category, string! message, string? code = null, int? line = null, int? column = null, string? path = null, string? sourceFile = null, Lxn.Hla.Fom.Model.DiagnosticSnippet? snippet = null, string? subject = null, System.Collections.Generic.IReadOnlyList<string!>? relatedElements = null) -> void
+Lxn.Hla.Fom.Model.FomDiagnostic.Line.get -> int?
+Lxn.Hla.Fom.Model.FomDiagnostic.Message.get -> string!
+Lxn.Hla.Fom.Model.FomDiagnostic.Path.get -> string?
+Lxn.Hla.Fom.Model.FomDiagnostic.RelatedElements.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Lxn.Hla.Fom.Model.FomDiagnostic.Severity.get -> Lxn.Hla.Fom.Model.DiagnosticSeverity
+Lxn.Hla.Fom.Model.FomDiagnostic.Snippet.get -> Lxn.Hla.Fom.Model.DiagnosticSnippet?
+Lxn.Hla.Fom.Model.FomDiagnostic.SourceFile.get -> string?
+Lxn.Hla.Fom.Model.FomDiagnostic.Subject.get -> string?
+Lxn.Hla.Fom.Model.FomDiagnosticCategory
+Lxn.Hla.Fom.Model.FomDiagnosticCategory.Completeness = 6 -> Lxn.Hla.Fom.Model.FomDiagnosticCategory
+Lxn.Hla.Fom.Model.FomDiagnosticCategory.Content = 1 -> Lxn.Hla.Fom.Model.FomDiagnosticCategory
+Lxn.Hla.Fom.Model.FomDiagnosticCategory.Hla13Merge = 2 -> Lxn.Hla.Fom.Model.FomDiagnosticCategory
+Lxn.Hla.Fom.Model.FomDiagnosticCategory.Loader = 4 -> Lxn.Hla.Fom.Model.FomDiagnosticCategory
+Lxn.Hla.Fom.Model.FomDiagnosticCategory.ModuleMerge = 3 -> Lxn.Hla.Fom.Model.FomDiagnosticCategory
+Lxn.Hla.Fom.Model.FomDiagnosticCategory.Reading = 0 -> Lxn.Hla.Fom.Model.FomDiagnosticCategory
+Lxn.Hla.Fom.Model.FomDiagnosticCategory.Structure = 5 -> Lxn.Hla.Fom.Model.FomDiagnosticCategory
+Lxn.Hla.Fom.Model.FomDiagnosticCodes
+Lxn.Hla.Fom.Model.FomDimension
+Lxn.Hla.Fom.Model.FomDimension.DataType.get -> string?
+Lxn.Hla.Fom.Model.FomDimension.FomDimension(string! name, string? dataType = null, string? upperBound = null, string? normalization = null, string? value = null, string? semantics = null, string? notes = null) -> void
+Lxn.Hla.Fom.Model.FomDimension.Normalization.get -> string?
+Lxn.Hla.Fom.Model.FomDimension.UpperBound.get -> string?
+Lxn.Hla.Fom.Model.FomDimension.Value.get -> string?
+Lxn.Hla.Fom.Model.FomDocument
+Lxn.Hla.Fom.Model.FomDocument.AllInteractionClasses() -> System.Collections.Generic.IReadOnlyList<Lxn.Hla.Fom.Model.FomInteractionClass!>!
+Lxn.Hla.Fom.Model.FomDocument.AllObjectClasses() -> System.Collections.Generic.IReadOnlyList<Lxn.Hla.Fom.Model.FomObjectClass!>!
+Lxn.Hla.Fom.Model.FomDocument.AttributeCount.get -> int
+Lxn.Hla.Fom.Model.FomDocument.DataTypes.get -> Lxn.Hla.Fom.Model.FomDataTypeTables!
+Lxn.Hla.Fom.Model.FomDocument.Diagnostics.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.FomDiagnostic!>!
+Lxn.Hla.Fom.Model.FomDocument.Dimensions.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.FomDimension!>!
+Lxn.Hla.Fom.Model.FomDocument.HasErrors.get -> bool
+Lxn.Hla.Fom.Model.FomDocument.Identification.get -> Lxn.Hla.Fom.Model.ModelIdentification!
+Lxn.Hla.Fom.Model.FomDocument.InteractionClasses.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.FomInteractionClass!>!
+Lxn.Hla.Fom.Model.FomDocument.IsEmpty.get -> bool
+Lxn.Hla.Fom.Model.FomDocument.Notes.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.FomNote!>!
+Lxn.Hla.Fom.Model.FomDocument.ObjectClasses.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.FomObjectClass!>!
+Lxn.Hla.Fom.Model.FomDocument.ParameterCount.get -> int
+Lxn.Hla.Fom.Model.FomDocument.RoutingSpaces.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.FomRoutingSpace!>!
+Lxn.Hla.Fom.Model.FomDocument.SourceNamespace.get -> string?
+Lxn.Hla.Fom.Model.FomDocument.SourcePath.get -> string?
+Lxn.Hla.Fom.Model.FomDocument.Standard.get -> Lxn.Hla.Fom.Model.FomStandard
+Lxn.Hla.Fom.Model.FomDocument.Switches.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.FomSwitch!>!
+Lxn.Hla.Fom.Model.FomDocument.Synchronizations.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.FomSynchronization!>!
+Lxn.Hla.Fom.Model.FomDocument.Tags.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.FomTag!>!
+Lxn.Hla.Fom.Model.FomDocument.Time.get -> Lxn.Hla.Fom.Model.FomTime!
+Lxn.Hla.Fom.Model.FomDocument.Transportations.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.FomTransportation!>!
+Lxn.Hla.Fom.Model.FomDocument.TryGetInteractionClass(string! qualifiedName, out Lxn.Hla.Fom.Model.FomInteractionClass? interactionClass) -> bool
+Lxn.Hla.Fom.Model.FomDocument.TryGetObjectClass(string! qualifiedName, out Lxn.Hla.Fom.Model.FomObjectClass? objectClass) -> bool
+Lxn.Hla.Fom.Model.FomDocument.TryResolveDataType(string! name, out Lxn.Hla.Fom.Model.FomDataType? dataType) -> bool
+Lxn.Hla.Fom.Model.FomDocument.UpdateRates.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.FomUpdateRate!>!
+Lxn.Hla.Fom.Model.FomDocument.WithIdentification(Lxn.Hla.Fom.Model.ModelIdentification! identification) -> Lxn.Hla.Fom.Model.FomDocument!
+Lxn.Hla.Fom.Model.FomDocumentBuilder
+Lxn.Hla.Fom.Model.FomDocumentBuilder.AddDataType(Lxn.Hla.Fom.Model.FomDataType! dataType) -> void
+Lxn.Hla.Fom.Model.FomDocumentBuilder.AddDiagnostic(Lxn.Hla.Fom.Model.FomDiagnostic! diagnostic) -> void
+Lxn.Hla.Fom.Model.FomDocumentBuilder.AddDimension(Lxn.Hla.Fom.Model.FomDimension! dimension) -> void
+Lxn.Hla.Fom.Model.FomDocumentBuilder.AddInteractionClass(Lxn.Hla.Fom.Model.FomInteractionClass! interactionClass, Lxn.Hla.Fom.Model.FomInteractionClass? parent = null) -> void
+Lxn.Hla.Fom.Model.FomDocumentBuilder.AddNote(Lxn.Hla.Fom.Model.FomNote! note) -> void
+Lxn.Hla.Fom.Model.FomDocumentBuilder.AddObjectClass(Lxn.Hla.Fom.Model.FomObjectClass! objectClass, Lxn.Hla.Fom.Model.FomObjectClass? parent = null) -> void
+Lxn.Hla.Fom.Model.FomDocumentBuilder.AddRoutingSpace(Lxn.Hla.Fom.Model.FomRoutingSpace! routingSpace) -> void
+Lxn.Hla.Fom.Model.FomDocumentBuilder.AddSwitch(Lxn.Hla.Fom.Model.FomSwitch! value) -> void
+Lxn.Hla.Fom.Model.FomDocumentBuilder.AddSynchronization(Lxn.Hla.Fom.Model.FomSynchronization! synchronization) -> void
+Lxn.Hla.Fom.Model.FomDocumentBuilder.AddTag(Lxn.Hla.Fom.Model.FomTag! tag) -> void
+Lxn.Hla.Fom.Model.FomDocumentBuilder.AddTransportation(Lxn.Hla.Fom.Model.FomTransportation! transportation) -> void
+Lxn.Hla.Fom.Model.FomDocumentBuilder.AddUpdateRate(Lxn.Hla.Fom.Model.FomUpdateRate! updateRate) -> void
+Lxn.Hla.Fom.Model.FomDocumentBuilder.Build() -> Lxn.Hla.Fom.Model.FomDocument!
+Lxn.Hla.Fom.Model.FomDocumentBuilder.FomDocumentBuilder(Lxn.Hla.Fom.Model.FomStandard standard) -> void
+Lxn.Hla.Fom.Model.FomDocumentBuilder.Identification.get -> Lxn.Hla.Fom.Model.ModelIdentification!
+Lxn.Hla.Fom.Model.FomDocumentBuilder.Identification.set -> void
+Lxn.Hla.Fom.Model.FomDocumentBuilder.SourceNamespace.get -> string?
+Lxn.Hla.Fom.Model.FomDocumentBuilder.SourceNamespace.set -> void
+Lxn.Hla.Fom.Model.FomDocumentBuilder.SourcePath.get -> string?
+Lxn.Hla.Fom.Model.FomDocumentBuilder.SourcePath.set -> void
+Lxn.Hla.Fom.Model.FomDocumentBuilder.Time.get -> Lxn.Hla.Fom.Model.FomTime!
+Lxn.Hla.Fom.Model.FomDocumentBuilder.Time.set -> void
+Lxn.Hla.Fom.Model.FomEncodingKind
+Lxn.Hla.Fom.Model.FomEncodingKind.Custom = 3 -> Lxn.Hla.Fom.Model.FomEncodingKind
+Lxn.Hla.Fom.Model.FomEncodingKind.HlaFixedArray = 1 -> Lxn.Hla.Fom.Model.FomEncodingKind
+Lxn.Hla.Fom.Model.FomEncodingKind.HlaVariableArray = 2 -> Lxn.Hla.Fom.Model.FomEncodingKind
+Lxn.Hla.Fom.Model.FomEncodingKind.Unspecified = 0 -> Lxn.Hla.Fom.Model.FomEncodingKind
+Lxn.Hla.Fom.Model.FomInteractionClass
+Lxn.Hla.Fom.Model.FomInteractionClass.Children.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.FomInteractionClass!>!
+Lxn.Hla.Fom.Model.FomInteractionClass.Depth.get -> int
+Lxn.Hla.Fom.Model.FomInteractionClass.Dimensions.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<string!>!
+Lxn.Hla.Fom.Model.FomInteractionClass.EffectiveParameters() -> System.Collections.Generic.IReadOnlyList<Lxn.Hla.Fom.Model.EffectiveParameter!>!
+Lxn.Hla.Fom.Model.FomInteractionClass.FomInteractionClass(string! name, string? sharing = null, string? transportation = null, string? order = null, string? routingSpace = null, string? semantics = null, string? notes = null, System.Collections.Generic.IEnumerable<Lxn.Hla.Fom.Model.FomParameter!>? parameters = null, System.Collections.Generic.IEnumerable<string!>? dimensions = null) -> void
+Lxn.Hla.Fom.Model.FomInteractionClass.GetRtiName(Lxn.Hla.Fom.Model.FomStandard standard) -> string!
+Lxn.Hla.Fom.Model.FomInteractionClass.IsManagementObjectModel.get -> bool
+Lxn.Hla.Fom.Model.FomInteractionClass.Order.get -> string?
+Lxn.Hla.Fom.Model.FomInteractionClass.OrderKind.get -> Lxn.Hla.Fom.Model.FomOrderKind
+Lxn.Hla.Fom.Model.FomInteractionClass.Parameters.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.FomParameter!>!
+Lxn.Hla.Fom.Model.FomInteractionClass.Parent.get -> Lxn.Hla.Fom.Model.FomInteractionClass?
+Lxn.Hla.Fom.Model.FomInteractionClass.RoutingSpace.get -> string?
+Lxn.Hla.Fom.Model.FomInteractionClass.Sharing.get -> string?
+Lxn.Hla.Fom.Model.FomInteractionClass.Transportation.get -> string?
+Lxn.Hla.Fom.Model.FomInteractionClass.TransportationKind.get -> Lxn.Hla.Fom.Model.FomTransportationKind
+Lxn.Hla.Fom.Model.FomInteractionClass.TryGetParameter(string! name, out Lxn.Hla.Fom.Model.EffectiveParameter? parameter) -> bool
+Lxn.Hla.Fom.Model.FomNode
+Lxn.Hla.Fom.Model.FomNode.Name.get -> string!
+Lxn.Hla.Fom.Model.FomNode.Notes.get -> string?
+Lxn.Hla.Fom.Model.FomNode.QualifiedName.get -> string!
+Lxn.Hla.Fom.Model.FomNode.Semantics.get -> string?
+Lxn.Hla.Fom.Model.FomNote
+Lxn.Hla.Fom.Model.FomNote.FomNote(string! name, string? label = null, string? text = null, string? semantics = null, string? notes = null) -> void
+Lxn.Hla.Fom.Model.FomNote.Label.get -> string?
+Lxn.Hla.Fom.Model.FomNote.Text.get -> string?
+Lxn.Hla.Fom.Model.FomObjectClass
+Lxn.Hla.Fom.Model.FomObjectClass.Attributes.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.FomAttribute!>!
+Lxn.Hla.Fom.Model.FomObjectClass.Children.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.FomObjectClass!>!
+Lxn.Hla.Fom.Model.FomObjectClass.Depth.get -> int
+Lxn.Hla.Fom.Model.FomObjectClass.EffectiveAttributes() -> System.Collections.Generic.IReadOnlyList<Lxn.Hla.Fom.Model.EffectiveAttribute!>!
+Lxn.Hla.Fom.Model.FomObjectClass.FomObjectClass(string! name, string? sharing = null, string? semantics = null, string? notes = null, System.Collections.Generic.IEnumerable<Lxn.Hla.Fom.Model.FomAttribute!>? attributes = null) -> void
+Lxn.Hla.Fom.Model.FomObjectClass.GetRtiName(Lxn.Hla.Fom.Model.FomStandard standard) -> string!
+Lxn.Hla.Fom.Model.FomObjectClass.IsManagementObjectModel.get -> bool
+Lxn.Hla.Fom.Model.FomObjectClass.Parent.get -> Lxn.Hla.Fom.Model.FomObjectClass?
+Lxn.Hla.Fom.Model.FomObjectClass.Sharing.get -> string?
+Lxn.Hla.Fom.Model.FomObjectClass.TryGetAttribute(string! name, out Lxn.Hla.Fom.Model.EffectiveAttribute? attribute) -> bool
+Lxn.Hla.Fom.Model.FomOrderKind
+Lxn.Hla.Fom.Model.FomOrderKind.Receive = 1 -> Lxn.Hla.Fom.Model.FomOrderKind
+Lxn.Hla.Fom.Model.FomOrderKind.TimeStamp = 2 -> Lxn.Hla.Fom.Model.FomOrderKind
+Lxn.Hla.Fom.Model.FomOrderKind.Unrecognized = 3 -> Lxn.Hla.Fom.Model.FomOrderKind
+Lxn.Hla.Fom.Model.FomOrderKind.Unspecified = 0 -> Lxn.Hla.Fom.Model.FomOrderKind
+Lxn.Hla.Fom.Model.FomParameter
+Lxn.Hla.Fom.Model.FomParameter.Accuracy.get -> string?
+Lxn.Hla.Fom.Model.FomParameter.AccuracyCondition.get -> string?
+Lxn.Hla.Fom.Model.FomParameter.Cardinality.get -> Lxn.Hla.Fom.Model.FomCardinality
+Lxn.Hla.Fom.Model.FomParameter.DataType.get -> string?
+Lxn.Hla.Fom.Model.FomParameter.FomParameter(string! name, string? dataType = null, string? cardinality = null, string? units = null, string? resolution = null, string? accuracy = null, string? accuracyCondition = null, string? semantics = null, string? notes = null) -> void
+Lxn.Hla.Fom.Model.FomParameter.Resolution.get -> string?
+Lxn.Hla.Fom.Model.FomParameter.Units.get -> string?
+Lxn.Hla.Fom.Model.FomReadOnlyList<T>
+Lxn.Hla.Fom.Model.FomReadOnlyList<T>.GetEnumerator() -> System.Collections.Generic.List<T>.Enumerator
+Lxn.Hla.Fom.Model.FomRoutingSpace
+Lxn.Hla.Fom.Model.FomRoutingSpace.Dimensions.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<string!>!
+Lxn.Hla.Fom.Model.FomRoutingSpace.FomRoutingSpace(string! name, string? semantics = null, string? notes = null, System.Collections.Generic.IEnumerable<string!>? dimensions = null) -> void
+Lxn.Hla.Fom.Model.FomStandard
+Lxn.Hla.Fom.Model.FomStandard.Hla13 = 1 -> Lxn.Hla.Fom.Model.FomStandard
+Lxn.Hla.Fom.Model.FomStandard.Ieee1516_2000 = 2 -> Lxn.Hla.Fom.Model.FomStandard
+Lxn.Hla.Fom.Model.FomStandard.Ieee1516_2010 = 3 -> Lxn.Hla.Fom.Model.FomStandard
+Lxn.Hla.Fom.Model.FomStandard.Ieee1516_2025 = 4 -> Lxn.Hla.Fom.Model.FomStandard
+Lxn.Hla.Fom.Model.FomStandard.Unknown = 0 -> Lxn.Hla.Fom.Model.FomStandard
+Lxn.Hla.Fom.Model.FomSwitch
+Lxn.Hla.Fom.Model.FomSwitch.FomSwitch(string! name, string? isEnabled = null, string? resignSwitch = null, string? semantics = null, string? notes = null) -> void
+Lxn.Hla.Fom.Model.FomSwitch.IsEnabled.get -> string?
+Lxn.Hla.Fom.Model.FomSwitch.ResignSwitch.get -> string?
+Lxn.Hla.Fom.Model.FomSynchronization
+Lxn.Hla.Fom.Model.FomSynchronization.Capability.get -> string?
+Lxn.Hla.Fom.Model.FomSynchronization.DataType.get -> string?
+Lxn.Hla.Fom.Model.FomSynchronization.FomSynchronization(string! name, string? capability = null, string? dataType = null, string? semantics = null, string? notes = null) -> void
+Lxn.Hla.Fom.Model.FomTag
+Lxn.Hla.Fom.Model.FomTag.DataType.get -> string?
+Lxn.Hla.Fom.Model.FomTag.FomTag(string! name, string? dataType = null, string? semantics = null, string? notes = null) -> void
+Lxn.Hla.Fom.Model.FomTime
+Lxn.Hla.Fom.Model.FomTime.FomTime(string? timeStampDataType = null, string? timeStampSemantics = null, string? lookaheadDataType = null, string? lookaheadSemantics = null) -> void
+Lxn.Hla.Fom.Model.FomTime.IsEmpty.get -> bool
+Lxn.Hla.Fom.Model.FomTime.LookaheadDataType.get -> string?
+Lxn.Hla.Fom.Model.FomTime.LookaheadSemantics.get -> string?
+Lxn.Hla.Fom.Model.FomTime.TimeStampDataType.get -> string?
+Lxn.Hla.Fom.Model.FomTime.TimeStampSemantics.get -> string?
+Lxn.Hla.Fom.Model.FomTransportation
+Lxn.Hla.Fom.Model.FomTransportation.FomTransportation(string! name, string? reliable = null, string? semantics = null, string? notes = null) -> void
+Lxn.Hla.Fom.Model.FomTransportation.Reliable.get -> string?
+Lxn.Hla.Fom.Model.FomTransportationKind
+Lxn.Hla.Fom.Model.FomTransportationKind.BestEffort = 2 -> Lxn.Hla.Fom.Model.FomTransportationKind
+Lxn.Hla.Fom.Model.FomTransportationKind.Custom = 3 -> Lxn.Hla.Fom.Model.FomTransportationKind
+Lxn.Hla.Fom.Model.FomTransportationKind.Reliable = 1 -> Lxn.Hla.Fom.Model.FomTransportationKind
+Lxn.Hla.Fom.Model.FomTransportationKind.Unspecified = 0 -> Lxn.Hla.Fom.Model.FomTransportationKind
+Lxn.Hla.Fom.Model.FomUpdateRate
+Lxn.Hla.Fom.Model.FomUpdateRate.FomUpdateRate(string! name, string? rate = null, string? semantics = null, string? notes = null) -> void
+Lxn.Hla.Fom.Model.FomUpdateRate.Rate.get -> string?
+Lxn.Hla.Fom.Model.HlaWellKnownNames
+Lxn.Hla.Fom.Model.ModelIdentification
+Lxn.Hla.Fom.Model.ModelIdentification.ApplicationDomain.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentification.Description.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentification.Glyph.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentification.Keywords.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Lxn.Hla.Fom.Model.ModelIdentification.ModificationDate.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentification.Name.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentification.Other.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentification.PointsOfContact.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Lxn.Hla.Fom.Model.ModelIdentification.Purpose.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentification.References.get -> System.Collections.Generic.IReadOnlyList<Lxn.Hla.Fom.Model.ModelReference!>!
+Lxn.Hla.Fom.Model.ModelIdentification.ReleaseRestriction.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentification.SecurityClassification.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentification.ToBuilder() -> Lxn.Hla.Fom.Model.ModelIdentificationBuilder!
+Lxn.Hla.Fom.Model.ModelIdentification.Type.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentification.UseHistory.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Lxn.Hla.Fom.Model.ModelIdentification.UseLimitation.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentification.Version.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.ApplicationDomain.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.ApplicationDomain.set -> void
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.Build() -> Lxn.Hla.Fom.Model.ModelIdentification!
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.Description.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.Description.set -> void
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.Glyph.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.Glyph.set -> void
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.Keywords.get -> System.Collections.Generic.IList<string!>!
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.ModelIdentificationBuilder() -> void
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.ModificationDate.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.ModificationDate.set -> void
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.Name.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.Name.set -> void
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.Other.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.Other.set -> void
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.PointsOfContact.get -> System.Collections.Generic.IList<string!>!
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.Purpose.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.Purpose.set -> void
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.References.get -> System.Collections.Generic.IList<Lxn.Hla.Fom.Model.ModelReference!>!
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.ReleaseRestriction.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.ReleaseRestriction.set -> void
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.SecurityClassification.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.SecurityClassification.set -> void
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.Type.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.Type.set -> void
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.UseHistory.get -> System.Collections.Generic.IList<string!>!
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.UseLimitation.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.UseLimitation.set -> void
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.Version.get -> string?
+Lxn.Hla.Fom.Model.ModelIdentificationBuilder.Version.set -> void
+Lxn.Hla.Fom.Model.ModelReference
+Lxn.Hla.Fom.Model.ModelReference.Identification.get -> string!
+Lxn.Hla.Fom.Model.ModelReference.ModelReference(string? type, string! identification) -> void
+Lxn.Hla.Fom.Model.ModelReference.Type.get -> string?
+Lxn.Hla.Fom.Model.PrimitiveKind
+Lxn.Hla.Fom.Model.PrimitiveKind.Boolean = 5 -> Lxn.Hla.Fom.Model.PrimitiveKind
+Lxn.Hla.Fom.Model.PrimitiveKind.Character = 4 -> Lxn.Hla.Fom.Model.PrimitiveKind
+Lxn.Hla.Fom.Model.PrimitiveKind.CharacterString = 6 -> Lxn.Hla.Fom.Model.PrimitiveKind
+Lxn.Hla.Fom.Model.PrimitiveKind.FloatingPoint = 2 -> Lxn.Hla.Fom.Model.PrimitiveKind
+Lxn.Hla.Fom.Model.PrimitiveKind.Octet = 3 -> Lxn.Hla.Fom.Model.PrimitiveKind
+Lxn.Hla.Fom.Model.PrimitiveKind.SignedInteger = 0 -> Lxn.Hla.Fom.Model.PrimitiveKind
+Lxn.Hla.Fom.Model.PrimitiveKind.UnsignedInteger = 1 -> Lxn.Hla.Fom.Model.PrimitiveKind
+Lxn.Hla.Fom.Model.RecordField
+Lxn.Hla.Fom.Model.RecordField.Accuracy.get -> string?
+Lxn.Hla.Fom.Model.RecordField.AccuracyCondition.get -> string?
+Lxn.Hla.Fom.Model.RecordField.Cardinality.get -> Lxn.Hla.Fom.Model.FomCardinality
+Lxn.Hla.Fom.Model.RecordField.DataType.get -> string?
+Lxn.Hla.Fom.Model.RecordField.RecordField(string! name, string? dataType, string? cardinality, string? units, string? resolution, string? accuracy, string? accuracyCondition, string? semantics = null, string? notes = null) -> void
+Lxn.Hla.Fom.Model.RecordField.Resolution.get -> string?
+Lxn.Hla.Fom.Model.RecordField.Units.get -> string?
+Lxn.Hla.Fom.Model.SimpleDataType
+Lxn.Hla.Fom.Model.SimpleDataType.Accuracy.get -> string?
+Lxn.Hla.Fom.Model.SimpleDataType.Representation.get -> string?
+Lxn.Hla.Fom.Model.SimpleDataType.Resolution.get -> string?
+Lxn.Hla.Fom.Model.SimpleDataType.SimpleDataType(string! name, string? representation, string? units, string? resolution, string? accuracy, string? semantics = null, string? notes = null) -> void
+Lxn.Hla.Fom.Model.SimpleDataType.Units.get -> string?
+Lxn.Hla.Fom.Model.StandardDataTypes
+Lxn.Hla.Fom.Model.VariantAlternative
+Lxn.Hla.Fom.Model.VariantAlternative.DataType.get -> string?
+Lxn.Hla.Fom.Model.VariantAlternative.Enumerator.get -> string?
+Lxn.Hla.Fom.Model.VariantAlternative.EnumeratorNames.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Lxn.Hla.Fom.Model.VariantAlternative.IsOther.get -> bool
+Lxn.Hla.Fom.Model.VariantAlternative.VariantAlternative(string! name, string? enumerator, string? dataType, string? semantics = null, string? notes = null) -> void
+Lxn.Hla.Fom.Model.VariantRecordDataType
+Lxn.Hla.Fom.Model.VariantRecordDataType.Alternatives.get -> Lxn.Hla.Fom.Model.FomReadOnlyList<Lxn.Hla.Fom.Model.VariantAlternative!>!
+Lxn.Hla.Fom.Model.VariantRecordDataType.DataType.get -> string?
+Lxn.Hla.Fom.Model.VariantRecordDataType.Discriminant.get -> string?
+Lxn.Hla.Fom.Model.VariantRecordDataType.Encoding.get -> string?
+Lxn.Hla.Fom.Model.VariantRecordDataType.VariantRecordDataType(string! name, string? discriminant, string? dataType, string? encoding, string? semantics = null, string? notes = null, System.Collections.Generic.IEnumerable<Lxn.Hla.Fom.Model.VariantAlternative!>? alternatives = null) -> void
+override Lxn.Hla.Fom.Model.ArrayDataType.Kind.get -> Lxn.Hla.Fom.Model.FomDataTypeKind
+override Lxn.Hla.Fom.Model.BasicDataType.Kind.get -> Lxn.Hla.Fom.Model.FomDataTypeKind
+override Lxn.Hla.Fom.Model.EnumeratedDataType.Kind.get -> Lxn.Hla.Fom.Model.FomDataTypeKind
+override Lxn.Hla.Fom.Model.FixedRecordDataType.Kind.get -> Lxn.Hla.Fom.Model.FomDataTypeKind
+override Lxn.Hla.Fom.Model.FomCardinality.Equals(object? obj) -> bool
+override Lxn.Hla.Fom.Model.FomCardinality.GetHashCode() -> int
+override Lxn.Hla.Fom.Model.FomCardinality.ToString() -> string!
+override Lxn.Hla.Fom.Model.FomDiagnostic.ToString() -> string!
+override Lxn.Hla.Fom.Model.FomNode.ToString() -> string!
+override Lxn.Hla.Fom.Model.ModelReference.ToString() -> string!
+override Lxn.Hla.Fom.Model.SimpleDataType.Kind.get -> Lxn.Hla.Fom.Model.FomDataTypeKind
+override Lxn.Hla.Fom.Model.VariantRecordDataType.Kind.get -> Lxn.Hla.Fom.Model.FomDataTypeKind
+static Lxn.Hla.Fom.FomLoader.DetectStandard(string! filePath) -> Lxn.Hla.Fom.Model.FomStandard
+static Lxn.Hla.Fom.FomLoader.Load(params string![]! filePaths) -> Lxn.Hla.Fom.FomLoadResult!
+static Lxn.Hla.Fom.FomLoader.Load(System.Collections.Generic.IReadOnlyList<string!>! filePaths) -> Lxn.Hla.Fom.FomLoadResult!
+static Lxn.Hla.Fom.FomLoader.Load(System.IO.Stream! stream, string! sourceName) -> Lxn.Hla.Fom.FomLoadResult!
+static Lxn.Hla.Fom.FomLoader.SupportedFormats.get -> System.Collections.Generic.IReadOnlyList<Lxn.Hla.Fom.FomFileFormat!>!
+static Lxn.Hla.Fom.Model.FomCardinality.operator !=(Lxn.Hla.Fom.Model.FomCardinality left, Lxn.Hla.Fom.Model.FomCardinality right) -> bool
+static Lxn.Hla.Fom.Model.FomCardinality.operator ==(Lxn.Hla.Fom.Model.FomCardinality left, Lxn.Hla.Fom.Model.FomCardinality right) -> bool
+static Lxn.Hla.Fom.Model.FomCardinality.Parse(string? text) -> Lxn.Hla.Fom.Model.FomCardinality
+static Lxn.Hla.Fom.Model.HlaWellKnownNames.WithoutRoot(string! qualifiedName) -> string!
+static Lxn.Hla.Fom.Model.StandardDataTypes.Hla13Primitives.get -> Lxn.Hla.Fom.Model.FomDataTypeTables!
+static Lxn.Hla.Fom.Model.StandardDataTypes.IsNotApplicable(string? dataType) -> bool
+static Lxn.Hla.Fom.Model.StandardDataTypes.Mim.get -> Lxn.Hla.Fom.Model.FomDataTypeTables!

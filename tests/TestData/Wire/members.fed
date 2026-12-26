@@ -1,0 +1,19 @@
+;; The federation of members.omt, for the .fed-only tests.
+(FED
+  (Federation HarbourMembers)
+  (FEDversion v1.3)
+  (objects
+    (class ObjectRoot
+      (attribute privilegeToDelete reliable timestamp)
+      (class Vessel
+        (attribute Draught reliable receive)
+        (attribute Fenders reliable receive)
+        (class Tug
+          (attribute TowLines reliable receive)))
+      (class Crane
+        (attribute Grid reliable receive))))
+  (interactions
+    (class InteractionRoot reliable timestamp
+      (class BerthRequest reliable receive
+        (parameter Berth)
+        (parameter Slots)))))

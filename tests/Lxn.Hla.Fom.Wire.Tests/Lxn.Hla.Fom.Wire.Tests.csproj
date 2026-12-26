@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Both .NET Framework and modern .NET, so netstandard2.0 differences show up in tests. -->
+    <TargetFrameworks>net472;net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Test FOMs and hand-built byte fixtures (TestData/Wire) written for this repo; tests find them under
+         TestData/ beside the test assembly. -->
+    <None Include="..\TestData\**\*" LinkBase="TestData" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Lxn.Hla.Fom.Wire\Lxn.Hla.Fom.Wire.csproj" />
+  </ItemGroup>
+
+</Project>

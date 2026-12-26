@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Description>Lays out, decodes and encodes HLA attribute and parameter values on the wire for a FOM loaded by Lxn.Hla.Fom, reporting bad octets as findings instead of throwing.</Description>
+    <NoWarn>$(NoWarn);NU5104</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PolySharp" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Only the public surface of Lxn.Hla.Fom; it grants Wire no internal access. Packed as a package dependency. -->
+    <ProjectReference Include="..\Lxn.Hla.Fom\Lxn.Hla.Fom.csproj" />
+  </ItemGroup>
+
+  <!--
+    Wire and Lxn.Hla.Fom are released together from one tag, so Wire depends on the same minor version:
+    from its own version up to the next minor (v0.2.0 packs "[0.2.0, 0.3.0-0)", v0.2.1 packs "[0.2.1, 0.3.0-0)").
+    NuGet would otherwise write ">= 0.2.0", letting a later minor with breaking changes satisfy it. The
+    "-0" is the lowest prerelease, so previews of the next minor, which sort below 0.3.0, are kept out too.
+    The two projects must carry the same version; packing stops if they do not. NuGet takes the "-0" for a
+    dependency on a prerelease (NU5104), which the equal lower bound rules out for a stable version.
+  -->
+  <Target Name="PinLxnHlaFomToTheSameMinor" AfterTargets="_GetProjectReferenceVersions">
+    <PropertyGroup>
+      <_LxnHlaFomMajor>$([System.Text.RegularExpressions.Regex]::Replace('$(PackageVersion)', '^(\d+)\.(\d+)\..*$', '$1'))</_LxnHlaFomMajor>
+      <_LxnHlaFomMinor>$([System.Text.RegularExpressions.Regex]::Replace('$(PackageVersion)', '^(\d+)\.(\d+)\..*$', '$2'))</_LxnHlaFomMinor>
+      <_LxnHlaFomRange>[$(PackageVersion), $(_LxnHlaFomMajor).$([MSBuild]::Add($(_LxnHlaFomMinor), 1)).0-0)</_LxnHlaFomRange>
+    </PropertyGroup>
+    <ItemGroup>
+      <_LxnHlaFomReference Include="@(_ProjectReferencesWithVersions)" Condition="'%(Filename)' == 'Lxn.Hla.Fom'" />
+    </ItemGroup>
+    <Error Condition="'@(_LxnHlaFomReference)' == ''" Text="Packing Lxn.Hla.Fom.Wire found no Lxn.Hla.Fom project reference to pin." />
+    <Error Condition="'%(_LxnHlaFomReference.ProjectVersion)' != '$(PackageVersion)'"
+           Text="Lxn.Hla.Fom.Wire ($(PackageVersion)) and Lxn.Hla.Fom (%(_LxnHlaFomReference.ProjectVersion)) must carry the same version; they are released from one tag." />
+    <ItemGroup>
+      <_ProjectReferencesWithVersions Update="@(_LxnHlaFomReference)" ProjectVersion="$(_LxnHlaFomRange)" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <!-- The tests reach the internal helpers directly. -->
+    <InternalsVisibleTo Include="Lxn.Hla.Fom.Wire.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,16 @@
+(DIF HLA-OMT v1.3 (TYPE Single))
+(ObjectModel
+  (Name "HarbourLocks")
+  (VersionNumber "0.1")
+  (Type FOM)
+  (Purpose "Test object model of the lock chambers at a harbour entrance")
+  (Class
+    (ID 1)
+    (Name "ObjectRoot")
+    (PSCapabilities N))
+  (Class
+    (ID 2)
+    (Name "Péniche")
+    (PSCapabilities PS)
+    (SuperClass 1)
+    (Description "Flat-bottomed barge waiting at the écluse")))

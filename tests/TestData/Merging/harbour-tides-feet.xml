@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Restates TideHeight from harbour-tides.xml in feet on a smaller float, so merging the two conflicts. -->
+<objectModel xmlns="http://standards.ieee.org/IEEE1516-2010">
+  <modelIdentification>
+    <name>HarbourTidesImperial</name>
+    <type>FOM</type>
+    <version>1.0</version>
+    <description>Tide heights in feet.</description>
+  </modelIdentification>
+  <dataTypes>
+    <simpleDataTypes>
+      <simpleData>
+        <name>TideHeight</name>
+        <representation>HLAfloat32BE</representation>
+        <units>ft</units>
+      </simpleData>
+    </simpleDataTypes>
+  </dataTypes>
+</objectModel>

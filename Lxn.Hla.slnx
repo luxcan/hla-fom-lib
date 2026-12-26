@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="nuget.config" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Lxn.Hla.Fom/Lxn.Hla.Fom.csproj" />
+    <Project Path="src/Lxn.Hla.Fom.Wire/Lxn.Hla.Fom.Wire.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CSharp73Consumer/CSharp73Consumer.csproj" />
+    <Project Path="tests/Lxn.Hla.Fom.Tests/Lxn.Hla.Fom.Tests.csproj" />
+    <Project Path="tests/Lxn.Hla.Fom.Wire.Tests/Lxn.Hla.Fom.Wire.Tests.csproj" />
+  </Folder>
+</Solution>

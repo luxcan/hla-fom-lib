@@ -1,0 +1,31 @@
+(DIF HLA-OMT v1.3 (TYPE Single))
+(ObjectModel
+  (Name "HarbourRecords")
+  (VersionNumber "0.1")
+  (Type FOM)
+  (ComplexDataType
+    (Name "MooringLine")
+    (Description "One line from a vessel to a bollard")
+    (ComplexComponent
+      (FieldName "Tension")
+      (DataType "float")
+      (Cardinality "3")
+      (Units "kN")
+      (Resolution "0.5")
+      (Accuracy "1")
+      (AccuracyCondition "when the line is taut")
+      (Description "Load on the line at each of three gauges"))
+    (ComplexComponent
+      (FieldName "Bollard")
+      (DataType "short")
+      (Cardinality "1")
+      (Units "N/A"))
+    (ComplexComponent
+      (FieldName "Colour")
+      (DataType "string")
+      (Description "Paint colour of the line")))
+  (Class
+    (ID 1)
+    (Name "Vessel")
+    (PSCapabilities PS)
+    (Description "Anything that moors")))

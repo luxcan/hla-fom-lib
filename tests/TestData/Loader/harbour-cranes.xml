@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Extends harbour-base.xml with cranes and container ships; uses the base module's Metres type. -->
+<objectModel xmlns="http://standards.ieee.org/IEEE1516-2010">
+  <modelIdentification>
+    <name>HarbourCranes</name>
+    <type>FOM</type>
+    <version>1.0</version>
+    <description>Quayside cranes and the container ships they serve.</description>
+  </modelIdentification>
+  <objects>
+    <objectClass>
+      <name>HLAobjectRoot</name>
+      <objectClass>
+        <name>Vessel</name>
+        <objectClass>
+          <name>ContainerShip</name>
+          <sharing>PublishSubscribe</sharing>
+          <attribute>
+            <name>TeuCapacity</name>
+            <dataType>TeuCount</dataType>
+            <updateType>Static</updateType>
+            <ownership>NoTransfer</ownership>
+            <sharing>PublishSubscribe</sharing>
+            <transportation>HLAreliable</transportation>
+            <order>TimeStamp</order>
+          </attribute>
+        </objectClass>
+      </objectClass>
+      <objectClass>
+        <name>Crane</name>
+        <sharing>PublishSubscribe</sharing>
+        <attribute>
+          <name>Outreach</name>
+          <dataType>Metres</dataType>
+          <updateType>Static</updateType>
+          <ownership>NoTransfer</ownership>
+          <sharing>PublishSubscribe</sharing>
+          <transportation>HLAreliable</transportation>
+          <order>TimeStamp</order>
+        </attribute>
+      </objectClass>
+    </objectClass>
+  </objects>
+  <interactions>
+    <interactionClass>
+      <name>HLAinteractionRoot</name>
+    </interactionClass>
+  </interactions>
+  <dataTypes>
+    <simpleDataTypes>
+      <simpleData>
+        <name>TeuCount</name>
+        <representation>HLAinteger32BE</representation>
+      </simpleData>
+    </simpleDataTypes>
+  </dataTypes>
+</objectModel>

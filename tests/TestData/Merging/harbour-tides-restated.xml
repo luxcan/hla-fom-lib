@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Restates TideHeight from harbour-tides.xml identically, apart from its prose, so merging the two is quiet. -->
+<objectModel xmlns="http://standards.ieee.org/IEEE1516-2010">
+  <modelIdentification>
+    <name>HarbourTidesRestated</name>
+    <type>FOM</type>
+    <version>1.0</version>
+    <description>Borrows the tide height type.</description>
+  </modelIdentification>
+  <dataTypes>
+    <simpleDataTypes>
+      <simpleData>
+        <name>TideHeight</name>
+        <representation>HLAfloat64BE</representation>
+        <units>m</units>
+        <semantics>Height of the water above chart datum.</semantics>
+      </simpleData>
+    </simpleDataTypes>
+  </dataTypes>
+</objectModel>

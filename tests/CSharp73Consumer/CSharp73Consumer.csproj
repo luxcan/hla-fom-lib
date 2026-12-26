@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Proves the public API works for a .NET Framework app written in C# 7.3: loading,
+       querying and building documents, and decoding and building values, are compiled here at that
+       language version against the public surface and run as tests. -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <!-- Nullable reference types need C# 8. -->
+    <Nullable>disable</Nullable>
+    <RootNamespace>Lxn.Hla.Fom.CSharp73Consumer</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\TestData\**\*" LinkBase="TestData" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Public surfaces only: no InternalsVisibleTo from either library reaches this assembly. -->
+    <ProjectReference Include="..\..\src\Lxn.Hla.Fom\Lxn.Hla.Fom.csproj" />
+    <ProjectReference Include="..\..\src\Lxn.Hla.Fom.Wire\Lxn.Hla.Fom.Wire.csproj" />
+  </ItemGroup>
+
+</Project>

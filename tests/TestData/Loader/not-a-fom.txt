@@ -1,0 +1,1 @@
+This file is plain prose. It follows no HLA standard and the loader must say so without throwing.

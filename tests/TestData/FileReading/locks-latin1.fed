@@ -1,0 +1,13 @@
+(FED
+  (Federation HarbourLocks)
+  (FEDversion v1.3)
+  (spaces)
+  (objects
+    (class ObjectRoot
+      (attribute privilegeToDelete reliable timestamp)
+      (class Péniche
+        (attribute Écluse reliable receive))))
+  (interactions
+    (class InteractionRoot reliable timestamp
+      (class LockCycle reliable timestamp
+        (parameter Chamber)))))

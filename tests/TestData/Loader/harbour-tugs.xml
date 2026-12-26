@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Extends harbour-base.xml with tugs. BollardPullTonnes is deliberately defined by no module. -->
+<objectModel xmlns="http://standards.ieee.org/IEEE1516-2010">
+  <modelIdentification>
+    <name>HarbourTugs</name>
+    <type>FOM</type>
+    <version>1.0</version>
+    <description>Harbour tugs.</description>
+  </modelIdentification>
+  <objects>
+    <objectClass>
+      <name>HLAobjectRoot</name>
+      <objectClass>
+        <name>Vessel</name>
+        <objectClass>
+          <name>Tug</name>
+          <sharing>PublishSubscribe</sharing>
+          <attribute>
+            <name>BollardPull</name>
+            <dataType>BollardPullTonnes</dataType>
+            <updateType>Static</updateType>
+            <ownership>NoTransfer</ownership>
+            <sharing>PublishSubscribe</sharing>
+            <transportation>HLAreliable</transportation>
+            <order>TimeStamp</order>
+          </attribute>
+        </objectClass>
+      </objectClass>
+    </objectClass>
+  </objects>
+  <interactions>
+    <interactionClass>
+      <name>HLAinteractionRoot</name>
+    </interactionClass>
+  </interactions>
+</objectModel>

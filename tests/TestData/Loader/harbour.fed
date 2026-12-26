@@ -1,0 +1,19 @@
+;; A small harbour federation, written for the Lxn.Hla.Fom loader tests.
+(FED
+  (Federation HarbourOps)
+  (FEDversion v1.3)
+  (objects
+    (class ObjectRoot
+      (attribute privilegeToDelete reliable timestamp)
+      (class Vessel
+        (attribute Name reliable timestamp)
+        (attribute Draught best_effort receive)
+        (class Tug
+          (attribute BollardPull best_effort receive)))
+      (class Crane
+        (attribute LiftCapacity reliable timestamp))))
+  (interactions
+    (class InteractionRoot reliable timestamp
+      (class BerthRequest reliable timestamp
+        (parameter VesselName)
+        (parameter BerthNumber)))))

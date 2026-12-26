@@ -1,0 +1,217 @@
+#nullable enable
+abstract Lxn.Hla.Fom.Wire.WireType.Kind.get -> Lxn.Hla.Fom.Wire.WireTypeKind
+Lxn.Hla.Fom.Wire.WireAlternative
+Lxn.Hla.Fom.Wire.WireAlternative.DiscriminantValues.get -> System.Collections.Generic.IReadOnlyList<long>!
+Lxn.Hla.Fom.Wire.WireAlternative.EnumeratorNames.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Lxn.Hla.Fom.Wire.WireAlternative.IsOther.get -> bool
+Lxn.Hla.Fom.Wire.WireAlternative.Name.get -> string!
+Lxn.Hla.Fom.Wire.WireAlternative.PayloadOffset.get -> int
+Lxn.Hla.Fom.Wire.WireAlternative.Type.get -> Lxn.Hla.Fom.Wire.WireType?
+Lxn.Hla.Fom.Wire.WireArrayLayout
+Lxn.Hla.Fom.Wire.WireArrayLayout.Fixed = 0 -> Lxn.Hla.Fom.Wire.WireArrayLayout
+Lxn.Hla.Fom.Wire.WireArrayLayout.LengthFromBuffer = 2 -> Lxn.Hla.Fom.Wire.WireArrayLayout
+Lxn.Hla.Fom.Wire.WireArrayLayout.NullTerminated = 3 -> Lxn.Hla.Fom.Wire.WireArrayLayout
+Lxn.Hla.Fom.Wire.WireArrayLayout.NullTerminatedList = 5 -> Lxn.Hla.Fom.Wire.WireArrayLayout
+Lxn.Hla.Fom.Wire.WireArrayLayout.PaddingToBoundary = 4 -> Lxn.Hla.Fom.Wire.WireArrayLayout
+Lxn.Hla.Fom.Wire.WireArrayLayout.VariableCounted = 1 -> Lxn.Hla.Fom.Wire.WireArrayLayout
+Lxn.Hla.Fom.Wire.WireArrayType
+Lxn.Hla.Fom.Wire.WireArrayType.Cardinality.get -> Lxn.Hla.Fom.Model.FomCardinality
+Lxn.Hla.Fom.Wire.WireArrayType.ElementStride.get -> int?
+Lxn.Hla.Fom.Wire.WireArrayType.ElementType.get -> Lxn.Hla.Fom.Wire.WireType!
+Lxn.Hla.Fom.Wire.WireArrayType.FirstElementOffset.get -> int
+Lxn.Hla.Fom.Wire.WireArrayType.FixedCount.get -> int?
+Lxn.Hla.Fom.Wire.WireArrayType.GetEncodedSize(int count) -> int?
+Lxn.Hla.Fom.Wire.WireArrayType.Layout.get -> Lxn.Hla.Fom.Wire.WireArrayLayout
+Lxn.Hla.Fom.Wire.WireAssumptions
+Lxn.Hla.Fom.Wire.WireAssumptions.ArrayEncodingInferred = 64 -> Lxn.Hla.Fom.Wire.WireAssumptions
+Lxn.Hla.Fom.Wire.WireAssumptions.ByteOrderAssumed = 1 -> Lxn.Hla.Fom.Wire.WireAssumptions
+Lxn.Hla.Fom.Wire.WireAssumptions.EnumWidthFromName = 4 -> Lxn.Hla.Fom.Wire.WireAssumptions
+Lxn.Hla.Fom.Wire.WireAssumptions.Hla13Cardinality = 16 -> Lxn.Hla.Fom.Wire.WireAssumptions
+Lxn.Hla.Fom.Wire.WireAssumptions.Hla13ExactPacking = 32 -> Lxn.Hla.Fom.Wire.WireAssumptions
+Lxn.Hla.Fom.Wire.WireAssumptions.InterpretationFromName = 2 -> Lxn.Hla.Fom.Wire.WireAssumptions
+Lxn.Hla.Fom.Wire.WireAssumptions.LengthFromBuffer = 8 -> Lxn.Hla.Fom.Wire.WireAssumptions
+Lxn.Hla.Fom.Wire.WireAssumptions.None = 0 -> Lxn.Hla.Fom.Wire.WireAssumptions
+Lxn.Hla.Fom.Wire.WireAssumptions.RprEncoding = 256 -> Lxn.Hla.Fom.Wire.WireAssumptions
+Lxn.Hla.Fom.Wire.WireAssumptions.UnverifiedLayoutRule = 128 -> Lxn.Hla.Fom.Wire.WireAssumptions
+Lxn.Hla.Fom.Wire.WireChoices
+Lxn.Hla.Fom.Wire.WireChoices.Equals(Lxn.Hla.Fom.Wire.WireChoices? other) -> bool
+Lxn.Hla.Fom.Wire.WireChoices.TryGetAlternative(string! variantPath, out string? enumeratorName) -> bool
+Lxn.Hla.Fom.Wire.WireChoices.TryGetCount(string! arrayPath, out int count) -> bool
+Lxn.Hla.Fom.Wire.WireChoices.WithAlternative(string! variantPath, string! enumeratorName) -> Lxn.Hla.Fom.Wire.WireChoices!
+Lxn.Hla.Fom.Wire.WireChoices.WithCount(string! arrayPath, int count) -> Lxn.Hla.Fom.Wire.WireChoices!
+Lxn.Hla.Fom.Wire.WireDecoder
+Lxn.Hla.Fom.Wire.WireDecodeResult
+Lxn.Hla.Fom.Wire.WireDecodeResult.ConsumedLength.get -> int
+Lxn.Hla.Fom.Wire.WireDecodeResult.Findings.get -> System.Collections.Generic.IReadOnlyList<Lxn.Hla.Fom.Wire.WireFinding!>!
+Lxn.Hla.Fom.Wire.WireDecodeResult.HasErrors.get -> bool
+Lxn.Hla.Fom.Wire.WireDecodeResult.Value.get -> Lxn.Hla.Fom.Wire.WireValue!
+Lxn.Hla.Fom.Wire.WireEnumType
+Lxn.Hla.Fom.Wire.WireEnumType.Enumerators.get -> System.Collections.Generic.IReadOnlyList<Lxn.Hla.Fom.Model.EnumeratorValue!>!
+Lxn.Hla.Fom.Wire.WireEnumType.HasKnownValues.get -> bool
+Lxn.Hla.Fom.Wire.WireEnumType.Representation.get -> Lxn.Hla.Fom.Wire.WireScalarType!
+Lxn.Hla.Fom.Wire.WireEnumType.TryGetEnumerator(long value, out Lxn.Hla.Fom.Model.EnumeratorValue? enumerator) -> bool
+Lxn.Hla.Fom.Wire.WireEnumType.TryGetEnumerator(string! name, out Lxn.Hla.Fom.Model.EnumeratorValue? enumerator) -> bool
+Lxn.Hla.Fom.Wire.WireField
+Lxn.Hla.Fom.Wire.WireField.Name.get -> string!
+Lxn.Hla.Fom.Wire.WireField.Offset.get -> int?
+Lxn.Hla.Fom.Wire.WireField.Type.get -> Lxn.Hla.Fom.Wire.WireType!
+Lxn.Hla.Fom.Wire.WireFieldLocation
+Lxn.Hla.Fom.Wire.WireFieldLocation.Offset.get -> int
+Lxn.Hla.Fom.Wire.WireFieldLocation.Path.get -> string!
+Lxn.Hla.Fom.Wire.WireFieldLocation.Type.get -> Lxn.Hla.Fom.Wire.WireType!
+Lxn.Hla.Fom.Wire.WireFinding
+Lxn.Hla.Fom.Wire.WireFinding.Actual.get -> string?
+Lxn.Hla.Fom.Wire.WireFinding.Choices.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Lxn.Hla.Fom.Wire.WireFinding.Code.get -> string!
+Lxn.Hla.Fom.Wire.WireFinding.Expected.get -> string?
+Lxn.Hla.Fom.Wire.WireFinding.FieldPath.get -> string!
+Lxn.Hla.Fom.Wire.WireFinding.Kind.get -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFinding.Length.get -> int?
+Lxn.Hla.Fom.Wire.WireFinding.Message.get -> string!
+Lxn.Hla.Fom.Wire.WireFinding.Offset.get -> int?
+Lxn.Hla.Fom.Wire.WireFinding.Severity.get -> Lxn.Hla.Fom.Model.DiagnosticSeverity
+Lxn.Hla.Fom.Wire.WireFinding.TypeName.get -> string?
+Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.ByteOrderMarkPresent = 3004 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.ByteOrderNotStated = 1009 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.CountExceedsRemaining = 2004 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.CountOutsideCardinality = 2006 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.CountRequired = 4009 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.EnumeratorValuesUnknown = 1008 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.EnumValueNotInFom = 3001 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.InconsistentDefinition = 1007 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.IndexOutOfRange = 4005 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.InvalidDiscriminant = 1006 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.InvalidRepresentation = 1005 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.InvalidString = 3003 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.LimitExceeded = 2010 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.NegativeCount = 2005 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.NoAlternativeDefined = 3006 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.NoMatchingAlternative = 3002 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.NonZeroPadding = 2003 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.NotApplicable = 1010 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.NotIndexable = 4004 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.NoTypeInformation = 1011 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.OffsetDependsOnData = 4008 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.PaddingAbsent = 2008 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.PartialElement = 2007 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.PayloadSizeMismatch = 2011 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.PathSyntax = 4001 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.RecursiveType = 1003 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.RootNameMismatch = 4002 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.StringNotTerminated = 3005 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.TextNotEncodable = 5004 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.TooShort = 2001 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.TrailingBytes = 2002 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.TypeNotEncodable = 5007 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.UndefinedDataType = 1001 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.UnknownAlternative = 4007 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.UnknownEnumerator = 5003 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.UnknownField = 4003 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.UnresolvedPath = 4010 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.UnresolvedType = 2009 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.Unspecified = 0 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.UnsupportedConstruct = 1004 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.UnsupportedEncoding = 1002 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.ValueNotSet = 5006 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.ValueOutOfRange = 5001 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.VariantChoiceRequired = 4006 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.WrongByteCount = 5005 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireFindingKind.WrongValueKind = 5002 -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireModel
+Lxn.Hla.Fom.Wire.WireModel.Findings.get -> System.Collections.Generic.IReadOnlyList<Lxn.Hla.Fom.Wire.WireFinding!>!
+Lxn.Hla.Fom.Wire.WireModel.HasErrors.get -> bool
+Lxn.Hla.Fom.Wire.WireModel.TryGetMemberType(Lxn.Hla.Fom.Model.FomAttribute! attribute, out Lxn.Hla.Fom.Wire.WireType? type) -> bool
+Lxn.Hla.Fom.Wire.WireModel.TryGetMemberType(Lxn.Hla.Fom.Model.FomParameter! parameter, out Lxn.Hla.Fom.Wire.WireType? type) -> bool
+Lxn.Hla.Fom.Wire.WireModel.TryGetType(string! dataTypeName, out Lxn.Hla.Fom.Wire.WireType? type) -> bool
+Lxn.Hla.Fom.Wire.WireModel.Types.get -> System.Collections.Generic.IReadOnlyList<Lxn.Hla.Fom.Wire.WireType!>!
+Lxn.Hla.Fom.Wire.WireRecordType
+Lxn.Hla.Fom.Wire.WireRecordType.Fields.get -> System.Collections.Generic.IReadOnlyList<Lxn.Hla.Fom.Wire.WireField!>!
+Lxn.Hla.Fom.Wire.WireRecordType.TryGetField(string! name, out Lxn.Hla.Fom.Wire.WireField? field) -> bool
+Lxn.Hla.Fom.Wire.WireScalarType
+Lxn.Hla.Fom.Wire.WireScalarType.Endianness.get -> Lxn.Hla.Fom.Model.Endianness
+Lxn.Hla.Fom.Wire.WireScalarType.PrimitiveKind.get -> Lxn.Hla.Fom.Model.PrimitiveKind?
+Lxn.Hla.Fom.Wire.WireStringType
+Lxn.Hla.Fom.Wire.WireStringType.TextEncoding.get -> Lxn.Hla.Fom.Wire.WireTextEncoding
+Lxn.Hla.Fom.Wire.WireTextEncoding
+Lxn.Hla.Fom.Wire.WireTextEncoding.Latin1 = 0 -> Lxn.Hla.Fom.Wire.WireTextEncoding
+Lxn.Hla.Fom.Wire.WireTextEncoding.Utf16BigEndian = 1 -> Lxn.Hla.Fom.Wire.WireTextEncoding
+Lxn.Hla.Fom.Wire.WireType
+Lxn.Hla.Fom.Wire.WireType.Assumptions.get -> Lxn.Hla.Fom.Wire.WireAssumptions
+Lxn.Hla.Fom.Wire.WireType.Boundary.get -> int
+Lxn.Hla.Fom.Wire.WireType.DataType.get -> Lxn.Hla.Fom.Model.FomDataType?
+Lxn.Hla.Fom.Wire.WireType.FixedSize.get -> int?
+Lxn.Hla.Fom.Wire.WireType.IsResolved.get -> bool
+Lxn.Hla.Fom.Wire.WireType.MinimumSize.get -> int
+Lxn.Hla.Fom.Wire.WireType.Name.get -> string!
+Lxn.Hla.Fom.Wire.WireType.Signature.get -> string!
+Lxn.Hla.Fom.Wire.WireType.TryGetEncodedSize(string? rootName, Lxn.Hla.Fom.Wire.WireChoices? choices, out int size, out Lxn.Hla.Fom.Wire.WireFinding? error) -> bool
+Lxn.Hla.Fom.Wire.WireType.TryResolvePath(string? rootName, string! path, Lxn.Hla.Fom.Wire.WireChoices? choices, out Lxn.Hla.Fom.Wire.WireFieldLocation? location, out Lxn.Hla.Fom.Wire.WireFinding? error) -> bool
+Lxn.Hla.Fom.Wire.WireTypeKind
+Lxn.Hla.Fom.Wire.WireTypeKind.Array = 4 -> Lxn.Hla.Fom.Wire.WireTypeKind
+Lxn.Hla.Fom.Wire.WireTypeKind.CharacterString = 3 -> Lxn.Hla.Fom.Wire.WireTypeKind
+Lxn.Hla.Fom.Wire.WireTypeKind.Enumerated = 2 -> Lxn.Hla.Fom.Wire.WireTypeKind
+Lxn.Hla.Fom.Wire.WireTypeKind.Record = 5 -> Lxn.Hla.Fom.Wire.WireTypeKind
+Lxn.Hla.Fom.Wire.WireTypeKind.Scalar = 1 -> Lxn.Hla.Fom.Wire.WireTypeKind
+Lxn.Hla.Fom.Wire.WireTypeKind.Unresolved = 0 -> Lxn.Hla.Fom.Wire.WireTypeKind
+Lxn.Hla.Fom.Wire.WireTypeKind.Variant = 6 -> Lxn.Hla.Fom.Wire.WireTypeKind
+Lxn.Hla.Fom.Wire.WireUnresolvedType
+Lxn.Hla.Fom.Wire.WireUnresolvedType.Message.get -> string!
+Lxn.Hla.Fom.Wire.WireUnresolvedType.Reason.get -> Lxn.Hla.Fom.Wire.WireFindingKind
+Lxn.Hla.Fom.Wire.WireValue
+Lxn.Hla.Fom.Wire.WireValue.Alternative.get -> Lxn.Hla.Fom.Wire.WireAlternative?
+Lxn.Hla.Fom.Wire.WireValue.Children.get -> System.Collections.Generic.IReadOnlyList<Lxn.Hla.Fom.Wire.WireValue!>!
+Lxn.Hla.Fom.Wire.WireValue.CountAsWritten.get -> int?
+Lxn.Hla.Fom.Wire.WireValue.Enumerator.get -> Lxn.Hla.Fom.Model.EnumeratorValue?
+Lxn.Hla.Fom.Wire.WireValue.FieldPath.get -> string!
+Lxn.Hla.Fom.Wire.WireValue.GetBytes() -> byte[]!
+Lxn.Hla.Fom.Wire.WireValue.GetDisplayText() -> string!
+Lxn.Hla.Fom.Wire.WireValue.IsOpaque.get -> bool
+Lxn.Hla.Fom.Wire.WireValue.Length.get -> int
+Lxn.Hla.Fom.Wire.WireValue.Offset.get -> int
+Lxn.Hla.Fom.Wire.WireValue.TryFind(string! path, out Lxn.Hla.Fom.Wire.WireValue? value) -> bool
+Lxn.Hla.Fom.Wire.WireValue.TryGetDouble(out double value) -> bool
+Lxn.Hla.Fom.Wire.WireValue.TryGetInt64(out long value) -> bool
+Lxn.Hla.Fom.Wire.WireValue.TryGetText(out string? text) -> bool
+Lxn.Hla.Fom.Wire.WireValue.TryGetUInt64(out ulong value) -> bool
+Lxn.Hla.Fom.Wire.WireValue.Type.get -> Lxn.Hla.Fom.Wire.WireType!
+Lxn.Hla.Fom.Wire.WireValueBuilder
+Lxn.Hla.Fom.Wire.WireValueBuilder.ToBytes(System.Collections.Generic.ICollection<Lxn.Hla.Fom.Wire.WireFinding!>? findings) -> byte[]!
+Lxn.Hla.Fom.Wire.WireValueBuilder.TryChooseAlternative(string! variantPath, string! enumeratorName, out Lxn.Hla.Fom.Wire.WireFinding? error) -> bool
+Lxn.Hla.Fom.Wire.WireValueBuilder.TrySet(string! path, bool value, out Lxn.Hla.Fom.Wire.WireFinding? error) -> bool
+Lxn.Hla.Fom.Wire.WireValueBuilder.TrySet(string! path, double value, out Lxn.Hla.Fom.Wire.WireFinding? error) -> bool
+Lxn.Hla.Fom.Wire.WireValueBuilder.TrySet(string! path, long value, out Lxn.Hla.Fom.Wire.WireFinding? error) -> bool
+Lxn.Hla.Fom.Wire.WireValueBuilder.TrySet(string! path, ulong value, out Lxn.Hla.Fom.Wire.WireFinding? error) -> bool
+Lxn.Hla.Fom.Wire.WireValueBuilder.TrySetBytes(string! path, byte[]! bytes, out Lxn.Hla.Fom.Wire.WireFinding? error) -> bool
+Lxn.Hla.Fom.Wire.WireValueBuilder.TrySetCount(string! arrayPath, int count, out Lxn.Hla.Fom.Wire.WireFinding? error) -> bool
+Lxn.Hla.Fom.Wire.WireValueBuilder.TrySetEnumerator(string! path, string! enumeratorName, out Lxn.Hla.Fom.Wire.WireFinding? error) -> bool
+Lxn.Hla.Fom.Wire.WireValueBuilder.TrySetText(string! path, string! text, out Lxn.Hla.Fom.Wire.WireFinding? error) -> bool
+Lxn.Hla.Fom.Wire.WireValueBuilder.WireValueBuilder(Lxn.Hla.Fom.Wire.WireType! type, string? rootName) -> void
+Lxn.Hla.Fom.Wire.WireValueBuilder.WireValueBuilder(Lxn.Hla.Fom.Wire.WireType! type, string? rootName, Lxn.Hla.Fom.Wire.WireChoices? choices) -> void
+Lxn.Hla.Fom.Wire.WireVariantType
+Lxn.Hla.Fom.Wire.WireVariantType.Alternatives.get -> System.Collections.Generic.IReadOnlyList<Lxn.Hla.Fom.Wire.WireAlternative!>!
+Lxn.Hla.Fom.Wire.WireVariantType.DiscriminantName.get -> string!
+Lxn.Hla.Fom.Wire.WireVariantType.DiscriminantType.get -> Lxn.Hla.Fom.Wire.WireType!
+Lxn.Hla.Fom.Wire.WireVariantType.GetEncodedSize(Lxn.Hla.Fom.Wire.WireAlternative! alternative) -> int?
+Lxn.Hla.Fom.Wire.WireVariantType.OtherAlternative.get -> Lxn.Hla.Fom.Wire.WireAlternative?
+Lxn.Hla.Fom.Wire.WireVariantType.PayloadBoundary.get -> int
+Lxn.Hla.Fom.Wire.WireVariantType.TryGetAlternative(long discriminantValue, out Lxn.Hla.Fom.Wire.WireAlternative? alternative) -> bool
+Lxn.Hla.Fom.Wire.WireVariantType.TryGetAlternative(string! enumeratorName, out Lxn.Hla.Fom.Wire.WireAlternative? alternative) -> bool
+override Lxn.Hla.Fom.Wire.WireArrayType.Kind.get -> Lxn.Hla.Fom.Wire.WireTypeKind
+override Lxn.Hla.Fom.Wire.WireChoices.Equals(object? obj) -> bool
+override Lxn.Hla.Fom.Wire.WireChoices.GetHashCode() -> int
+override Lxn.Hla.Fom.Wire.WireChoices.ToString() -> string!
+override Lxn.Hla.Fom.Wire.WireEnumType.Kind.get -> Lxn.Hla.Fom.Wire.WireTypeKind
+override Lxn.Hla.Fom.Wire.WireFinding.ToString() -> string!
+override Lxn.Hla.Fom.Wire.WireRecordType.Kind.get -> Lxn.Hla.Fom.Wire.WireTypeKind
+override Lxn.Hla.Fom.Wire.WireScalarType.Kind.get -> Lxn.Hla.Fom.Wire.WireTypeKind
+override Lxn.Hla.Fom.Wire.WireStringType.Kind.get -> Lxn.Hla.Fom.Wire.WireTypeKind
+override Lxn.Hla.Fom.Wire.WireType.ToString() -> string!
+override Lxn.Hla.Fom.Wire.WireUnresolvedType.Kind.get -> Lxn.Hla.Fom.Wire.WireTypeKind
+override Lxn.Hla.Fom.Wire.WireVariantType.Kind.get -> Lxn.Hla.Fom.Wire.WireTypeKind
+static Lxn.Hla.Fom.Wire.WireChoices.Empty.get -> Lxn.Hla.Fom.Wire.WireChoices!
+static Lxn.Hla.Fom.Wire.WireChoices.FromAlternatives(System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<string!, string!>>! alternatives) -> Lxn.Hla.Fom.Wire.WireChoices!
+static Lxn.Hla.Fom.Wire.WireDecoder.Decode(Lxn.Hla.Fom.Wire.WireType! type, byte[]! buffer, int offset, int count, string? rootName) -> Lxn.Hla.Fom.Wire.WireDecodeResult!
+static Lxn.Hla.Fom.Wire.WireDecoder.Decode(Lxn.Hla.Fom.Wire.WireType! type, byte[]! value) -> Lxn.Hla.Fom.Wire.WireDecodeResult!
+static Lxn.Hla.Fom.Wire.WireDecoder.Validate(Lxn.Hla.Fom.Wire.WireType! type, byte[]! buffer, int offset, int count, string? rootName, System.Collections.Generic.ICollection<Lxn.Hla.Fom.Wire.WireFinding!>! findings) -> bool
+static Lxn.Hla.Fom.Wire.WireModel.Create(Lxn.Hla.Fom.Model.FomDocument! document) -> Lxn.Hla.Fom.Wire.WireModel!

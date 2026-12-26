@@ -1,0 +1,42 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Pinned, not latest: a newer SDK's rules must not break the build. Raise deliberately. -->
+    <AnalysisLevel>10.0-recommended</AnalysisLevel>
+    <!-- Needed so IDE0005 (unused usings) runs on build. Missing XML doc comments are allowed for now. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- All build output in one artifacts/ folder at the repository root. -->
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <!-- Debugging and SourceLink. GitHub Packages does not host symbol packages, so PDBs are embedded. -->
+  <PropertyGroup>
+    <DebugType>embedded</DebugType>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <!-- Package metadata shared by every package in this repository. -->
+  <PropertyGroup>
+    <Authors>luxcan</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/luxcan/hla-fom-lib</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/luxcan/hla-fom-lib</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>HLA;FOM;IEEE1516;HLA-Evolved;RPR;simulation</PackageTags>
+    <!-- Set from the git tag in CI (v0.2.0 -> 0.2.0). -->
+    <Version>0.0.0-dev</Version>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsPackable)' != 'false'">
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,17 @@
+(DIF HLA-OMT v1.3 (TYPE Single))
+(ObjectModel
+  (Name "HarbourBroken")
+  (Class
+    (ID 1)
+    (Name "Vessel")
+    (PSCapabilities PS))
+  (Class
+    (ID 2)
+    (Name "Tug")
+    (PSCapabilities PS)
+    (SuperClass 7))
+  (Interaction
+    (ID 1)
+    (Name "Tow")
+    (ISRType IS)
+    (SuperInteraction 1)))

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="x-harbour-unknown"?>
+<objectModel xmlns="http://standards.ieee.org/IEEE1516-2010">
+  <modelIdentification>
+    <name>HarbourLocks</name>
+    <type>FOM</type>
+    <version>1.0</version>
+    <description>Lock chambers at the harbour entrance (ecluse).</description>
+  </modelIdentification>
+  <objects>
+    <objectClass>
+      <name>HLAobjectRoot</name>
+      <objectClass>
+        <name>Peniche</name>
+        <sharing>PublishSubscribe</sharing>
+      </objectClass>
+    </objectClass>
+  </objects>
+</objectModel>

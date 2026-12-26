@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tide gauges of a small harbour, written for the Lxn.Hla.Fom merging tests. -->
+<objectModel xmlns="http://standards.ieee.org/IEEE1516-2010">
+  <modelIdentification>
+    <name>HarbourTides</name>
+    <type>FOM</type>
+    <version>1.0</version>
+    <description>Tide gauges reporting the water level.</description>
+  </modelIdentification>
+  <objects>
+    <objectClass>
+      <name>HLAobjectRoot</name>
+      <objectClass>
+        <name>TideGauge</name>
+        <sharing>PublishSubscribe</sharing>
+        <attribute>
+          <name>WaterLevel</name>
+          <dataType>TideHeight</dataType>
+          <updateType>Periodic</updateType>
+          <ownership>NoTransfer</ownership>
+          <sharing>PublishSubscribe</sharing>
+          <transportation>HLAbestEffort</transportation>
+          <order>Receive</order>
+        </attribute>
+      </objectClass>
+    </objectClass>
+  </objects>
+  <dataTypes>
+    <simpleDataTypes>
+      <simpleData>
+        <name>TideHeight</name>
+        <representation>HLAfloat64BE</representation>
+        <units>m</units>
+      </simpleData>
+    </simpleDataTypes>
+  </dataTypes>
+</objectModel>

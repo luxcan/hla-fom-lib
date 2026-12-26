@@ -1,0 +1,23 @@
+(FED
+  (Federation HarbourOps)
+  (FEDversion v1.3)
+  (spaces)
+  (objects
+    (class ObjectRoot
+      (attribute privilegeToDelete reliable timestamp)
+      (class Vessel
+        (attribute Callsign reliable receive)
+        (class ContainerShip
+          (attribute TeuCapacity reliable receive)
+          (attribute Berth reliable receive)
+          (class Feeder)))
+      (class Crane
+        (attribute BoomAngle best_effort receive))))
+  (interactions
+    (class InteractionRoot reliable timestamp
+      (class CargoMove reliable timestamp
+        (parameter ContainerId)
+        (class Lift reliable timestamp
+          (parameter CraneId)
+          (class Twistlock reliable timestamp
+            (parameter Locked)))))))

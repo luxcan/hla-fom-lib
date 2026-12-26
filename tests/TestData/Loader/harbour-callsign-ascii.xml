@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Redeclares Vessel.CallSign from harbour-base.xml with a different datatype, so merging the two conflicts. -->
+<objectModel xmlns="http://standards.ieee.org/IEEE1516-2010">
+  <modelIdentification>
+    <name>HarbourCallSigns</name>
+    <type>FOM</type>
+    <version>1.0</version>
+    <description>Call signs as ASCII text.</description>
+  </modelIdentification>
+  <objects>
+    <objectClass>
+      <name>HLAobjectRoot</name>
+      <objectClass>
+        <name>Vessel</name>
+        <sharing>PublishSubscribe</sharing>
+        <attribute>
+          <name>CallSign</name>
+          <dataType>HLAASCIIstring</dataType>
+          <updateType>Static</updateType>
+          <ownership>NoTransfer</ownership>
+          <sharing>PublishSubscribe</sharing>
+          <transportation>HLAreliable</transportation>
+          <order>TimeStamp</order>
+        </attribute>
+      </objectClass>
+    </objectClass>
+  </objects>
+</objectModel>

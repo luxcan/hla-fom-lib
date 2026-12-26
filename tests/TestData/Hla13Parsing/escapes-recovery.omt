@@ -1,0 +1,17 @@
+(DIF HLA-OMT v1.3 (TYPE Single))
+(ObjectModel
+  (Purpose "Uses one \" mark")
+  (VersionNumber "v1\\")
+  (ApplicationDomain "C:\logs\")
+  (Name "HarbourEscapesBroken)
+  (Type FOM)
+  (Class
+    (ID 1)
+    (Name "Vessel")
+    (PSCapabilities PS)
+    (Description "A \"hull)\" in quotes"))
+  (Class
+    (ID 2)
+    (Name "Tug")
+    (PSCapabilities PS)
+    (SuperClass 1)))

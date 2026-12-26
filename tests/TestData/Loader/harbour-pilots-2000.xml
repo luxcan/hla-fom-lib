@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- An IEEE 1516-2000 module, loaded with 1516-2010 modules to check that mixing revisions is reported. -->
+<objectModel name="HarbourPilots" type="FOM" version="1.0"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:noNamespaceSchemaLocation="IEEE1516-2000.xsd">
+  <objects>
+    <objectClass name="HLAobjectRoot">
+      <objectClass name="Pilot" sharing="PublishSubscribe">
+        <attribute name="OnBoard" dataType="HLAinteger32BE" updateType="Conditional" ownership="NoTransfer" sharing="PublishSubscribe" transportation="HLAreliable" order="Receive" />
+      </objectClass>
+    </objectClass>
+  </objects>
+</objectModel>

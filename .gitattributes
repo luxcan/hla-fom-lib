@@ -1,0 +1,3 @@
+# The FOM files under tests/TestData are byte-exact fixtures (encodings, BOMs, line endings):
+# never let Git normalise them.
+tests/TestData/** -text
