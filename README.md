@@ -22,7 +22,7 @@ Documentation:
 
 ## Support
 
-| | |
+| Area | What is supported |
 |---|---|
 | Target framework | `netstandard2.0`: .NET Framework 4.7.2+ and .NET 6+ |
 | HLA 1.3 | `.fed`, `.omt` and `.omd` files, and a FED with its OMT |
